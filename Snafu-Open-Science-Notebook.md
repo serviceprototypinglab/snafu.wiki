@@ -8,29 +8,29 @@ This wiki is used to track scientific studies and experiments with Snafu.
 
 Note: The functions were generated automatically with Lambada but then manually adapted.
 
-> import time
-> import math
-> import json
-> from boto3 import client as boto3_client
-> lambda_client = boto3_client('lambda', endpoint_url='http://localhost:10000')
+    import time
+    import math
+    import json
+    from boto3 import client as boto3_client
+    lambda_client = boto3_client('lambda', endpoint_url='http://localhost:10000')
 
-> lambda_client._endpoint.timeout = 300 # comment for reaper
+    lambda_client._endpoint.timeout = 300 # comment for reaper
 
-> def fib(x):
->         msg = {"x": x}
->         import sys
->         fullresponse = lambda_client.invoke(FunctionName="fib.lambda_handler", Payload=json.dumps(msg))
->         response = json.loads(fullresponse["Payload"].read().decode("utf-8"))
->         return response["ret"]
+    def fib(x):
+            msg = {"x": x}
+            import sys
+            fullresponse = lambda_client.invoke(FunctionName="fib.lambda_handler", Payload=json.dumps(msg))
+            response = json.loads(fullresponse["Payload"].read().decode("utf-8"))
+            return response["ret"]
 
-> def lambda_handler(event, context):
->         #time.sleep(0.1) # uncomment for reaper
->         x = event["x"]
->         if x in (1, 2):
->                 return {"ret": 1}
->         ret = fib(x - 1) + fib(x - 2)
->         ret = {'ret': ret}
->         return ret
+    def lambda_handler(event, context):
+            #time.sleep(0.1) # uncomment for reaper
+            x = event["x"]
+            if x in (1, 2):
+                    return {"ret": 1}
+            ret = fib(x - 1) + fib(x - 2)
+            ret = {'ret': ret}
+            return ret
 
 **Fibonacci function for Lambda:**
 
@@ -80,7 +80,7 @@ Note: The functions were generated automatically with Lambada but then manually 
             cwt=`grep CLOSE_WAIT $log | wc -l`
             now=`date +%s.%N`
             #stamp=$(($now-$start))
->         stamp=`echo "print('{:.2f}'.format(" $now - $start "))" | python3`
->         echo $stamp,$est,$cwt >> $csv
->         sleep 0.1
-> done
+            stamp=`echo "print('{:.2f}'.format(" $now - $start "))" | python3`
+            echo $stamp,$est,$cwt >> $csv
+            sleep 0.1
+    done
