@@ -1,1 +1,1 @@
-Welcome to the snafu wiki!
+Welcome to the Snafu wiki! You might want to go to the [Snafu Open Science Notebook](Snafu Open Science Notebook).
