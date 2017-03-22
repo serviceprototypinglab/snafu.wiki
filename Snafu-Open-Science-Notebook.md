@@ -58,3 +58,27 @@ This wiki is used to track scientific studies and experiments with Snafu.
 
 > # + authorisation: aws lambda add-permission --function-name fib --statement-id fibrecursive --action lambda:InvokeFunction --principal arn:aws:iam::*:role/lambda_basic_execution
 > # + timeout: 300s
+
+> #!/bin/bash
+> # running in parallel to: time aws --endpoint-url http://localhost:10000 lambda invoke --function-name fib.lambda_handler --payload '{"x": 20}' /tmp/_fiblog
+> #                     or: time aws --endpoint-url http://localhost:10000 lambda invoke --function-name sleep.lambda_handler --payload '{}' /tmp/_sleeplog
+> # use with [--cli-read-timeout 0] and boto endpoint timeout settings
+
+**Open sockets tracking:**
+
+> log=/tmp/_lsofsnafu
+> csv=lsof-tracker.csv
+> echo "now,est,cwt" > $csv
+
+> start=`date +%s.%N`
+> while true
+> do
+>         sudo lsof -i TCP | grep snafu | grep IPv4 > $log
+>         est=`grep ESTABLISHED $log | wc -l`
+>         cwt=`grep CLOSE_WAIT $log | wc -l`
+>         now=`date +%s.%N`
+>         #stamp=$(($now-$start))
+>         stamp=`echo "print('{:.2f}'.format(" $now - $start "))" | python3`
+>         echo $stamp,$est,$cwt >> $csv
+>         sleep 0.1
+> done
